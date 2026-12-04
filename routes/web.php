@@ -435,3 +435,11 @@ Route::middleware(['auth', EnsureActiveUser::class, RequirePasswordChange::class
 });
 
 require __DIR__.'/auth.php';
+
+use Illuminate\Support\Facades\Storage;
+
+Route::get('/storage/{path}', function (string $path) {
+    abort_unless(Storage::disk('public')->exists($path), 404);
+
+    return Storage::disk('public')->response($path);
+})->where('path', '.*');
