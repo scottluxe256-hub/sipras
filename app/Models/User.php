@@ -146,6 +146,24 @@ class User extends Authenticatable implements MustVerifyEmail
         return ! in_array($this->status, ['nonaktif', 'inactive'], true);
     }
 
+    public function getProfilePhotoUrlAttribute(): ?string
+    {
+        if (! $this->profile_photo_path) {
+            return null;
+        }
+
+        if (str_starts_with($this->profile_photo_path, 'http')) {
+            return $this->profile_photo_path;
+        }
+
+        $baseUrl = rtrim(
+            config('filesystems.disks.public.url') ?: 'https://psrslaejrnmvqcfvkmhd.supabase.co/storage/v1/object/public/sipras',
+            '/'
+        );
+
+        return $baseUrl.'/'.ltrim($this->profile_photo_path, '/');
+    }
+
     public function displayRole(): string
     {
         return self::ROLE_OPTIONS[$this->role]

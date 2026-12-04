@@ -81,7 +81,7 @@
                         <div class="ms-auto d-flex align-items-center gap-3">
                             <span class="badge bg-dark text-white rounded-pill">{{ Auth::user()->displayRole() }}</span>
                             @if (Auth::user()->profile_photo_path || Auth::user()->google_avatar_url)
-                                <img class="user-avatar-image" src="{{ Auth::user()->profile_photo_path ? asset('storage/'.Auth::user()->profile_photo_path) : Auth::user()->google_avatar_url }}" alt="Foto profil {{ Auth::user()->name }}" referrerpolicy="no-referrer">
+                                <img class="user-avatar-image" src="{{ Auth::user()->profile_photo_path ? Auth::user()->profile_photo_url : Auth::user()->google_avatar_url }}" alt="Foto profil {{ Auth::user()->name }}" referrerpolicy="no-referrer">
                             @else
                                 <span class="user-avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr(Auth::user()->name, 0, 1)) }}</span>
                             @endif

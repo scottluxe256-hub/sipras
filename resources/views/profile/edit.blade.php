@@ -37,7 +37,7 @@
                         <label class="form-label fw-semibold" for="profile_photo">Foto profil</label>
                         <div class="d-flex align-items-center gap-3 mb-2">
                             @if ($user->profile_photo_path)
-                                <img class="profile-photo-preview" src="{{ asset('storage/'.$user->profile_photo_path) }}" alt="Foto profil {{ $user->name }}">
+                                <img class="profile-photo-preview" src="{{ $user->profile_photo_url }}" alt="Foto profil {{ $user->name }}">
                             @elseif ($user->google_avatar_url)
                                 <img class="profile-photo-preview" src="{{ $user->google_avatar_url }}" alt="Foto profil {{ $user->name }}" referrerpolicy="no-referrer">
                             @else
