@@ -242,11 +242,12 @@ class DashboardController extends Controller
 
     private function averageResolutionHours(): ?float
     {
-        $expression = match (DB::connection()->getDriverName()) {
-            'mysql' => 'AVG(TIMESTAMPDIFF(SECOND, created_at, completed_at) / 3600)',
-            'sqlite' => 'AVG((julianday(completed_at) - julianday(created_at)) * 24)',
-            default => throw new \LogicException('Database driver belum didukung untuk perhitungan durasi penyelesaian.'),
-        };
+$expression = match (DB::connection()->getDriverName()) {
+    'mysql' => 'AVG(TIMESTAMPDIFF(SECOND, created_at, completed_at)) / 3600',
+    'pgsql' => 'AVG(EXTRACT(EPOCH FROM (completed_at - created_at))) / 3600',
+    'sqlite' => 'AVG((julianday(completed_at) - julianday(created_at)) * 24)',
+    default => throw new \LogicException('Database driver belum didukung untuk perhitungan durasi penyelesaian.'),
+};
         $average = Complaint::query()
             ->where('status', 'selesai')
             ->whereNotNull('completed_at')
