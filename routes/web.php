@@ -439,7 +439,11 @@ require __DIR__.'/auth.php';
 use Illuminate\Support\Facades\Storage;
 
 Route::get('/storage/{path}', function (string $path) {
-    abort_unless(Storage::disk('public')->exists($path), 404);
+    if (Storage::disk('public')->exists($path)) {
+        return Storage::disk('public')->response($path);
+    }
 
-    return Storage::disk('public')->response($path);
+    abort_unless(Storage::disk('local')->exists($path), 404);
+
+    return Storage::disk('local')->response($path);
 })->where('path', '.*');
