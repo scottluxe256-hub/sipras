@@ -1,0 +1,194 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-11-30T00:25:33.000Z" agent="Copilot" version="24.7.17" type="device">
+  <diagram id="erd-sipras" name="ERD SIPRAS">
+    <mxGraphModel dx="3100" dy="2050" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3100" pageHeight="2050" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="categories" value="&lt;b&gt;kategoris&lt;/b&gt;&lt;br&gt;PK id&lt;br&gt;nama" style="swimlane;html=1;rounded=0;whiteSpace=wrap;startSize=42;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;" vertex="1" parent="1">
+          <mxGeometry x="50" y="115" width="510" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="users" value="&lt;b&gt;users&lt;/b&gt;&lt;br&gt;PK id&lt;br&gt;name, email, role, status&lt;br&gt;profil + preferensi notifikasi" style="swimlane;html=1;rounded=0;whiteSpace=wrap;startSize=42;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="115" width="510" height="141" as="geometry" />
+        </mxCell>
+        <mxCell id="availability" value="&lt;b&gt;technician_availabilities&lt;/b&gt;&lt;br&gt;PK id&lt;br&gt;FK technician_id -&amp;gt; users&lt;br&gt;weekday, jam, daily_capacity" style="swimlane;html=1;rounded=0;whiteSpace=wrap;startSize=42;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;" vertex="1" parent="1">
+          <mxGeometry x="2490" y="115" width="510" height="141" as="geometry" />
+        </mxCell>
+        <mxCell id="notifications" value="&lt;b&gt;notifikasis&lt;/b&gt;&lt;br&gt;PK id&lt;br&gt;FK user_id -&amp;gt; users&lt;br&gt;FK complaint_id -&amp;gt; pengaduans&lt;br&gt;judul, pesan, dibaca_pada" style="swimlane;html=1;rounded=0;whiteSpace=wrap;startSize=42;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;" vertex="1" parent="1">
+          <mxGeometry x="1880" y="115" width="510" height="166" as="geometry" />
+        </mxCell>
+        <mxCell id="facilities" value="&lt;b&gt;saranas&lt;/b&gt;&lt;br&gt;PK id&lt;br&gt;FK kategori_id -&amp;gt; kategoris&lt;br&gt;nama, kode, lokasi, kondisi&lt;br&gt;status aktif/nonaktif" style="swimlane;html=1;rounded=0;whiteSpace=wrap;startSize=42;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;" vertex="1" parent="1">
+          <mxGeometry x="50" y="425" width="510" height="166" as="geometry" />
+        </mxCell>
+        <mxCell id="complaints" value="&lt;b&gt;pengaduans&lt;/b&gt;&lt;br&gt;PK id, nomor (unik)&lt;br&gt;FK user_id -&amp;gt; users (pelapor)&lt;br&gt;FK kategori_id, sarana_id&lt;br&gt;FK handled_by, technician_id -&amp;gt; users&lt;br&gt;FK duplicate_of -&amp;gt; pengaduans&lt;br&gt;status, prioritas, sla_deadline" style="swimlane;html=1;rounded=0;whiteSpace=wrap;startSize=42;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="425" width="510" height="216" as="geometry" />
+        </mxCell>
+        <mxCell id="attachments" value="&lt;b&gt;pengaduan_attachments&lt;/b&gt;&lt;br&gt;PK id&lt;br&gt;FK pengaduan_id -&amp;gt; pengaduans&lt;br&gt;FK uploaded_by -&amp;gt; users&lt;br&gt;path, mime_type, size" style="swimlane;html=1;rounded=0;whiteSpace=wrap;startSize=42;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;" vertex="1" parent="1">
+          <mxGeometry x="2490" y="425" width="510" height="166" as="geometry" />
+        </mxCell>
+        <mxCell id="api_tokens" value="&lt;b&gt;api_access_tokens&lt;/b&gt;&lt;br&gt;PK id&lt;br&gt;FK user_id -&amp;gt; users&lt;br&gt;token_hash, expires_at" style="swimlane;html=1;rounded=0;whiteSpace=wrap;startSize=42;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;" vertex="1" parent="1">
+          <mxGeometry x="50" y="735" width="510" height="141" as="geometry" />
+        </mxCell>
+        <mxCell id="faqs" value="&lt;b&gt;faqs&lt;/b&gt;&lt;br&gt;PK id&lt;br&gt;question, answer, is_published" style="swimlane;html=1;rounded=0;whiteSpace=wrap;startSize=42;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;" vertex="1" parent="1">
+          <mxGeometry x="660" y="735" width="510" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="work_orders" value="&lt;b&gt;perintah_kerjas&lt;/b&gt;&lt;br&gt;PK id&lt;br&gt;FK pengaduan_id -&amp;gt; pengaduans (unik)&lt;br&gt;FK teknisi_id, ditugaskan_oleh -&amp;gt; users&lt;br&gt;status_kerja, tgl_penanganan" style="swimlane;html=1;rounded=0;whiteSpace=wrap;startSize=42;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="735" width="510" height="166" as="geometry" />
+        </mxCell>
+        <mxCell id="updates" value="&lt;b&gt;tanggapans&lt;/b&gt;&lt;br&gt;PK id&lt;br&gt;FK pengaduan_id -&amp;gt; pengaduans&lt;br&gt;FK user_id -&amp;gt; users&lt;br&gt;status, isi" style="swimlane;html=1;rounded=0;whiteSpace=wrap;startSize=42;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;" vertex="1" parent="1">
+          <mxGeometry x="1880" y="735" width="510" height="166" as="geometry" />
+        </mxCell>
+        <mxCell id="ratings" value="&lt;b&gt;ratings&lt;/b&gt;&lt;br&gt;PK id&lt;br&gt;FK pengaduan_id -&amp;gt; pengaduans (unik)&lt;br&gt;FK user_id -&amp;gt; users&lt;br&gt;stars, feedback" style="swimlane;html=1;rounded=0;whiteSpace=wrap;startSize=42;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;" vertex="1" parent="1">
+          <mxGeometry x="2490" y="735" width="510" height="166" as="geometry" />
+        </mxCell>
+        <mxCell id="maintenance_plans" value="&lt;b&gt;facility_maintenance_plans&lt;/b&gt;&lt;br&gt;PK id&lt;br&gt;FK facility_id -&amp;gt; saranas (unik)&lt;br&gt;FK assigned_technician_id, created_by -&amp;gt; users&lt;br&gt;interval_days, next_due_at, is_active" style="swimlane;html=1;rounded=0;whiteSpace=wrap;startSize=42;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;" vertex="1" parent="1">
+          <mxGeometry x="50" y="1045" width="510" height="166" as="geometry" />
+        </mxCell>
+        <mxCell id="activities" value="&lt;b&gt;aktivitass&lt;/b&gt;&lt;br&gt;PK id&lt;br&gt;FK user_id -&amp;gt; users&lt;br&gt;aktivitas, referensi" style="swimlane;html=1;rounded=0;whiteSpace=wrap;startSize=42;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;" vertex="1" parent="1">
+          <mxGeometry x="660" y="1045" width="510" height="141" as="geometry" />
+        </mxCell>
+        <mxCell id="cost_requests" value="&lt;b&gt;pengajuan_biayas&lt;/b&gt;&lt;br&gt;PK id&lt;br&gt;FK perintah_kerja_id, pengaduan_id&lt;br&gt;FK vendor_id -&amp;gt; vendors&lt;br&gt;FK diajukan/diverifikasi/disetujui/dicairkan_oleh -&amp;gt; users&lt;br&gt;estimasi_biaya, status_pengajuan" style="swimlane;html=1;rounded=0;whiteSpace=wrap;startSize=42;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="1045" width="510" height="191" as="geometry" />
+        </mxCell>
+        <mxCell id="notification_deliveries" value="&lt;b&gt;notification_deliveries&lt;/b&gt;&lt;br&gt;PK id&lt;br&gt;FK notification_id -&amp;gt; notifikasis&lt;br&gt;channel, status, delivered_at" style="swimlane;html=1;rounded=0;whiteSpace=wrap;startSize=42;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;" vertex="1" parent="1">
+          <mxGeometry x="1880" y="1045" width="510" height="141" as="geometry" />
+        </mxCell>
+        <mxCell id="spare_parts" value="&lt;b&gt;spare_parts&lt;/b&gt;&lt;br&gt;PK id&lt;br&gt;code, name, stock, minimum_stock" style="swimlane;html=1;rounded=0;whiteSpace=wrap;startSize=42;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;" vertex="1" parent="1">
+          <mxGeometry x="2490" y="1045" width="510" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="maintenance_logs" value="&lt;b&gt;facility_maintenance_logs&lt;/b&gt;&lt;br&gt;PK id&lt;br&gt;FK maintenance_plan_id -&amp;gt; facility_maintenance_plans&lt;br&gt;FK performed_by -&amp;gt; users&lt;br&gt;condition_after, performed_at" style="swimlane;html=1;rounded=0;whiteSpace=wrap;startSize=42;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;" vertex="1" parent="1">
+          <mxGeometry x="50" y="1355" width="510" height="166" as="geometry" />
+        </mxCell>
+        <mxCell id="annual_budgets" value="&lt;b&gt;annual_budgets&lt;/b&gt;&lt;br&gt;PK id&lt;br&gt;FK updated_by -&amp;gt; users&lt;br&gt;year (unik), amount" style="swimlane;html=1;rounded=0;whiteSpace=wrap;startSize=42;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;" vertex="1" parent="1">
+          <mxGeometry x="660" y="1355" width="510" height="141" as="geometry" />
+        </mxCell>
+        <mxCell id="checklists" value="&lt;b&gt;work_order_checklists&lt;/b&gt;&lt;br&gt;PK id&lt;br&gt;FK perintah_kerja_id -&amp;gt; perintah_kerjas&lt;br&gt;item, sort_order, completed_at" style="swimlane;html=1;rounded=0;whiteSpace=wrap;startSize=42;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="1355" width="510" height="141" as="geometry" />
+        </mxCell>
+        <mxCell id="procurement_records" value="&lt;b&gt;procurement_records&lt;/b&gt;&lt;br&gt;PK id&lt;br&gt;FK vendor_id, work_order_id&lt;br&gt;FK repair_cost_request_id, recorded_by&lt;br&gt;reference, amount, purchased_at" style="swimlane;html=1;rounded=0;whiteSpace=wrap;startSize=42;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;" vertex="1" parent="1">
+          <mxGeometry x="1880" y="1355" width="510" height="166" as="geometry" />
+        </mxCell>
+        <mxCell id="spare_movements" value="&lt;b&gt;spare_part_movements&lt;/b&gt;&lt;br&gt;PK id&lt;br&gt;FK spare_part_id -&amp;gt; spare_parts&lt;br&gt;FK user_id, work_order_id&lt;br&gt;type, quantity, note" style="swimlane;html=1;rounded=0;whiteSpace=wrap;startSize=42;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;" vertex="1" parent="1">
+          <mxGeometry x="2490" y="1355" width="510" height="166" as="geometry" />
+        </mxCell>
+        <mxCell id="work_order_parts" value="&lt;b&gt;work_order_spare_parts&lt;/b&gt;&lt;br&gt;PK id&lt;br&gt;FK work_order_id -&amp;gt; perintah_kerjas&lt;br&gt;FK spare_part_id -&amp;gt; spare_parts&lt;br&gt;quantity; pasangan FK unik" style="swimlane;html=1;rounded=0;whiteSpace=wrap;startSize=42;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="1665" width="510" height="166" as="geometry" />
+        </mxCell>
+        <mxCell id="vendors" value="&lt;b&gt;vendors&lt;/b&gt;&lt;br&gt;PK id&lt;br&gt;name, contact_name, phone, email&lt;br&gt;address, is_active" style="swimlane;html=1;rounded=0;whiteSpace=wrap;startSize=42;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;spacingTop=7;" vertex="1" parent="1">
+          <mxGeometry x="1880" y="1665" width="510" height="141" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-0" value="1:N" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="categories" target="facilities">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" value="1:N" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="categories" target="complaints">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-2" value="1:N" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="facilities" target="complaints">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-3" value="pelapor / petugas / teknisi" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="users" target="complaints">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-4" value="1:N" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="complaints" target="attachments">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-5" value="pengunggah" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="users" target="attachments">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-6" value="1:N" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="complaints" target="updates">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-7" value="penulis" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="users" target="updates">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-8" value="0:1" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="complaints" target="ratings">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-9" value="pemberi nilai" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="users" target="ratings">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-10" value="0:1" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="complaints" target="work_orders">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-11" value="teknisi / penugas" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="users" target="work_orders">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-12" value="1:N" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="work_orders" target="checklists">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-13" value="1:N" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="work_orders" target="work_order_parts">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-14" value="1:N" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="spare_parts" target="work_order_parts">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-15" value="1:N" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="spare_parts" target="spare_movements">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-16" value="pelaku" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="users" target="spare_movements">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-17" value="pemakaian" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="work_orders" target="spare_movements">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-18" value="1:N" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="work_orders" target="cost_requests">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-19" value="1:N" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="complaints" target="cost_requests">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-20" value="pengaju / pemeriksa / penyetuju / pencair" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="users" target="cost_requests">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-21" value="1:N" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="vendors" target="cost_requests">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-22" value="1:N" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="vendors" target="procurement_records">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-23" value="0:N" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="work_orders" target="procurement_records">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-24" value="0:N" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="cost_requests" target="procurement_records">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-25" value="pencatat" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="users" target="procurement_records">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-26" value="0:1" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="facilities" target="maintenance_plans">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-27" value="teknisi / pembuat" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="users" target="maintenance_plans">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-28" value="1:N" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="maintenance_plans" target="maintenance_logs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-29" value="pelaksana" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="users" target="maintenance_logs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-30" value="1:N" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="users" target="notifications">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-31" value="0:N" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="complaints" target="notifications">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-32" value="1:N" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="notifications" target="notification_deliveries">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-33" value="1:N" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="users" target="availability">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-34" value="1:N" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="users" target="activities">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-35" value="pengubah" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="users" target="annual_budgets">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-36" value="1:N" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;jettySize=auto;strokeColor=#000000;fontColor=#000000;fontSize=13;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" parent="1" source="users" target="api_tokens">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
