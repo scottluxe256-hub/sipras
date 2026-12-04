@@ -436,8 +436,11 @@ Route::middleware(['auth', EnsureActiveUser::class, RequirePasswordChange::class
 
 require __DIR__.'/auth.php';
 
-use Illuminate\Support\Facades\Storage;
-
 Route::get('/storage/{path}', function (string $path) {
-    return redirect()->away(Storage::disk('public')->url($path));
+    $baseUrl = rtrim(
+        config('filesystems.disks.public.url') ?: 'https://psrslaejrnmvqcfvkmhd.supabase.co/storage/v1/object/public/sipras',
+        '/'
+    );
+
+    return redirect()->away($baseUrl.'/'.ltrim($path, '/'));
 })->where('path', '.*');
